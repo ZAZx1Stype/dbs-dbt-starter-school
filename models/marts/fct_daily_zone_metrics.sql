@@ -20,7 +20,8 @@ SELECT
     count() AS celkem_jizd,
     round(sum(j.celkem_usd), 2) AS celkove_trzby_usd,
     round(avg(j.vzdalenost_mil), 2) AS prumerna_vzdalenost_mil,
-    round(avg(j.dysko_usd), 2) AS prumerne_dysko_usd
+    round(avg(j.dysko_usd), 2) AS prumerne_dysko_usd,
+    round(avg(j.doba_jizdy_min), 1) AS prumerna_doba_min,
 FROM jizdy AS j
 LEFT JOIN zony AS z
     ON j.pickup_location_id = z.location_id
